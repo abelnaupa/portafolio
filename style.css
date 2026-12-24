@@ -538,3 +538,75 @@ a.btn-linkedin:hover {
     }
     .contact-wrapper { padding: 26px 20px; }
 }
+/* Carrusel de Proyectos */
+.section-header-carousel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.section-header-carousel .section-title {
+    margin-bottom: 0;
+    flex: 1;
+}
+
+.carousel-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.carousel-btn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--card);
+    color: var(--foreground) !important;
+    border: 1px solid var(--border);
+    font-size: 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: none;
+}
+
+.carousel-btn:hover {
+    background: var(--secondary);
+    color: var(--secondary-foreground) !important;
+    border-color: var(--secondary);
+    transform: translateY(-2px);
+}
+
+.carousel-wrapper {
+    position: relative;
+    overflow: hidden;
+}
+
+.projects-carousel {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding-bottom: 12px;
+    scrollbar-width: none; /* Oculta barra en Firefox */
+}
+
+.projects-carousel::-webkit-scrollbar {
+    display: none; /* Oculta barra en Chrome/Safari */
+}
+
+.projects-carousel .project-card {
+    flex: 0 0 calc(50% - 10px); /* Muestra 2 tarjetas en PC */
+    scroll-snap-align: start;
+}
+
+@media (max-width: 768px) {
+    .projects-carousel .project-card {
+        flex: 0 0 88%; /* En celular se ve 1 y asoma la siguiente */
+    }
+}
