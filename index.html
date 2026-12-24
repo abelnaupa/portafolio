@@ -241,5 +241,50 @@
 
     <script src="script.js"></script>
 
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+    const carousel = document.getElementById('projectsCarousel');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    if (!carousel || !prevBtn || !nextBtn) {
+        console.warn('No se encontró el carrusel o las flechas. Revisa los IDs en el HTML.');
+        return;
+    }
+
+    const getStep = () => {
+        const card = carousel.querySelector('.project-card');
+        return card ? card.getBoundingClientRect().width + 20 : 350;
+    };
+
+    const moveNext = () => {
+        const maxScroll = carousel.scrollWidth - carousel.clientWidth;
+        if (carousel.scrollLeft >= maxScroll - 5) {
+            carousel.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+            carousel.scrollBy({ left: getStep(), behavior: 'smooth' });
+        }
+    };
+
+    const movePrev = () => {
+        if (carousel.scrollLeft <= 5) {
+            carousel.scrollTo({ left: carousel.scrollWidth, behavior: 'smooth' });
+        } else {
+            carousel.scrollBy({ left: -getStep(), behavior: 'smooth' });
+        }
+    };
+
+    nextBtn.addEventListener('click', moveNext);
+    prevBtn.addEventListener('click', movePrev);
+
+    // Avance automático cada 4 segundos (se pausa al pasar el mouse)
+    let autoPlay = setInterval(moveNext, 4000);
+    carousel.addEventListener('mouseenter', () => clearInterval(autoPlay));
+    carousel.addEventListener('mouseleave', () => {
+        autoPlay = setInterval(moveNext, 4000);
+    });
+});
+</script>
+
     <!-- Banner de Cookies -->
     <div id="cookie-banner" style="position: fixed; bottom: 0; left: 0; right: 0; background: #
