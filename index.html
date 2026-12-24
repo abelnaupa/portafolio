@@ -84,11 +84,19 @@
         </div>
     </section>
 
-    <!-- Proyectos / Casos de Estudio -->
-    <section id="proyectos" class="section">
-        <div class="container">
+<!-- Proyectos / Casos de Estudio (Carrusel) -->
+<section id="proyectos" class="section">
+    <div class="container">
+        <div class="section-header-carousel">
             <h2 class="section-title">Casos de Estudio & Proyectos</h2>
-            <div class="projects-grid">
+            <div class="carousel-controls">
+                <button class="carousel-btn" id="prevBtn" aria-label="Anterior">←</button>
+                <button class="carousel-btn" id="nextBtn" aria-label="Siguiente">→</button>
+            </div>
+        </div>
+
+        <div class="carousel-wrapper">
+            <div class="projects-carousel" id="projectsCarousel">
                 
                 <!-- Proyecto 1: MILAS Boxing -->
                 <article class="project-card">
@@ -146,8 +154,8 @@
 
             </div>
         </div>
-    </section>
-
+    </div>
+</section>
     <!-- Stack Tecnológico -->
     <section id="stack" class="section bg-light">
         <div class="container">
