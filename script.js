@@ -68,5 +68,38 @@ document.addEventListener('DOMContentLoaded', () => {
                 submitBtn.innerText = 'Recibir CV en mi correo';
             }, 15000);
         }
+        const carousel = document.getElementById('projectsCarousel');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+
+if (carousel && prevBtn && nextBtn) {
+    const getScrollAmount = () => {
+        const card = carousel.querySelector('.project-card');
+        return card ? card.offsetWidth + 20 : 350;
+    };
+
+    nextBtn.addEventListener('click', () => {
+        if (carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 5) {
+            carousel.scrollTo({ left: 0, behavior: 'smooth' }); // Vuelve al inicio
+        } else {
+            carousel.scrollBy({ left: getScrollAmount(), behavior: 'smooth' });
+        }
+    });
+
+    prevBtn.addEventListener('click', () => {
+        if (carousel.scrollLeft <= 5) {
+            carousel.scrollTo({ left: carousel.scrollWidth, behavior: 'smooth' }); // Va al final
+        } else {
+            carousel.scrollBy({ left: -getScrollAmount(), behavior: 'smooth' });
+        }
+    });
+
+    // Opcional: avance automático cada 5 segundos (se pausa al pasar el mouse)
+    let autoPlay = setInterval(() => nextBtn.click(), 5000);
+    carousel.addEventListener('mouseenter', () => clearInterval(autoPlay));
+    carousel.addEventListener('mouseleave', () => {
+        autoPlay = setInterval(() => nextBtn.click(), 5000);
+    });
+}
     });
 });
